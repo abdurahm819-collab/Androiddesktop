@@ -75,7 +75,7 @@ class StatusBar(BarWindow):
             pct, chg = self.batt["percent"], self.batt["charging"]
             txt = f"{pct}%"
             tw2 = fm.horizontalAdvance(txt)
-            p.drawText(QRect(x - tw2, 0, tw2, h), AL.AlignVCenter | AL.AlignRight, txt)
+            p.drawText(QRect(int(x - tw2), 0, int(tw2), int(h)), AL.AlignVCenter | AL.AlignRight, txt)
             x -= tw2 + 6
             bw, bh = h * 0.5, h * 0.26
             body = QRectF(x - bw, (h - bh) / 2, bw, bh)
@@ -92,7 +92,7 @@ class StatusBar(BarWindow):
             p.setPen(col if self.net != "Offline" else T("danger"))
             label = self.net
             tw3 = fm.horizontalAdvance(label)
-            p.drawText(QRect(x - tw3, 0, tw3, h), AL.AlignVCenter | AL.AlignRight, label)
+            p.drawText(QRect(int(x - tw3), 0, int(tw3), int(h)), AL.AlignVCenter | AL.AlignRight, label)
             x -= tw3 + 4
             if glyph:
                 draw_glyph(p, glyph, QRectF(x - g, (h - g) / 2, g, g), col)
