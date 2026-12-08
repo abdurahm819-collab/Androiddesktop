@@ -1,0 +1,4 @@
+#!/bin/sh
+# Control a running AndroidDesktop shell: androiddesktop-ctl home|back|recents|drawer|shade|power|lock|settings|refresh|quit
+DIR="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+exec python3 "$DIR/main.py" ctl "$@"

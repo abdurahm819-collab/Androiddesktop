@@ -1,0 +1,10 @@
+{
+  "text": "#14161F", "text2": "#4A4F63", "bar_text": "#14161F",
+  "scrim_top": "#70FFFFFF", "scrim_mid": "#40FFFFFF", "scrim_bottom": "#80FFFFFF",
+  "bar_tint": "#55FFFFFF",
+  "tile": "#38FFFFFF", "tile_press": "#70FFFFFF", "tile_edit": "#66FFFFFF",
+  "panel": "#66FFFFFF", "panel_border": "#66000000",
+  "surface": "#F2F3F8FF", "surface2": "#FFE4E8F4", "overlay": "#C8EEF1F8",
+  "accent": "#2F5BEA", "accent_text": "#FFFFFF", "danger": "#D93636", "ok": "#1B8F4B",
+  "card": "#FFFFFFFF", "field": "#33000000"
+}

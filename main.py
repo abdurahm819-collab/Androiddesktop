@@ -1,60 +1,82 @@
 #!/usr/bin/env python3
-"""Extract AndroidDesktop.zip into the repository root without running its contents."""
+"""AndroidDesktop - Android-style desktop shell for Debian + Openbox.
 
-from pathlib import Path, PurePosixPath
-from zipfile import ZipFile
+  main.py                start the shell
+  main.py ctl <command>  control a running shell: home back recents drawer shade power lock settings refresh quit
+  main.py --check        headless self-check (no GUI)
+  main.py --version
+"""
+import os
+import sys
 
-ARCHIVE = Path(__file__).with_name("AndroidDesktop.zip")
-DESTINATION = Path(__file__).resolve().parent
-MAX_FILES = 10_000
-MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
 
 
-def main() -> None:
-    if not ARCHIVE.is_file():
-        raise SystemExit(f"Archive not found: {ARCHIVE}")
+def self_check():
+    from core import system_info
+    from core.app_manager import AppManager
+    from core.settings_manager import Settings, VERSION, config_dir
+    from core.window_manager import WindowManager
+    print(f"AndroidDesktop {VERSION}  python {sys.version.split()[0]}")
+    print("config dir:", config_dir())
+    try:
+        import PyQt6.QtCore as qc
+        print("PyQt6 OK, Qt", qc.QT_VERSION_STR)
+        for mod in ("QtSvg", "QtNetwork"):
+            try:
+                __import__("PyQt6." + mod)
+                print(f"PyQt6.{mod} OK")
+            except ImportError:
+                print(f"PyQt6.{mod} MISSING")
+    except ImportError:
+        print("PyQt6 MISSING  ->  sudo apt install python3-pyqt6 python3-pyqt6.qtsvg")
+    am = AppManager(Settings())
+    print("desktop entries found:", len(am.reload()))
+    wm = WindowManager()
+    print("window tools missing:", ", ".join(wm.missing()) or "none")
+    print("DISPLAY:", os.environ.get("DISPLAY", "(not set)"))
+    from core import session
+    for k, v in session.capabilities().items():
+        print(f"  {k}: {v}")
+    for k, v in system_info.helper_tools().items():
+        print(f"  {'ok     ' if v else 'missing'} {k}")
+    return 0
 
-    total_size = 0
-    extracted = 0
-    root = DESTINATION.resolve()
 
-    with ZipFile(ARCHIVE) as archive:
-        members = archive.infolist()
-        if len(members) > MAX_FILES:
-            raise SystemExit(f"Archive contains too many entries ({len(members)}).")
-
-        for member in members:
-            # This archive stores its project beneath AndroidDesktop/; remove only
-            # that leading directory so main.py and the project files land here.
-            archive_path = PurePosixPath(member.filename)
-            if archive_path.is_absolute() or ".." in archive_path.parts:
-                raise SystemExit(f"Unsafe archive path: {member.filename!r}")
-            parts = archive_path.parts
-            if parts and parts[0] == "AndroidDesktop":
-                parts = parts[1:]
-            if not parts:
-                continue
-
-            target = root.joinpath(*parts).resolve()
-            if target != root and root not in target.parents:
-                raise SystemExit(f"Unsafe archive path: {member.filename!r}")
-
-            total_size += member.file_size
-            if total_size > MAX_UNCOMPRESSED_BYTES:
-                raise SystemExit("Archive exceeds the 100 MiB extraction limit.")
-
-            if member.is_dir():
-                target.mkdir(parents=True, exist_ok=True)
-                continue
-
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with archive.open(member) as source, target.open("wb") as destination:
-                while chunk := source.read(1024 * 1024):
-                    destination.write(chunk)
-            extracted += 1
-
-    print(f"Extracted {extracted} files into {root}")
+def main():
+    args = sys.argv[1:]
+    if args[:1] == ["ctl"]:
+        from core.ipc import COMMANDS, send_command
+        cmd = args[1] if len(args) > 1 else "home"
+        if cmd not in COMMANDS:
+            print("unknown command; use one of:", " ".join(COMMANDS))
+            return 2
+        ok = send_command(cmd)
+        if not ok:
+            print("AndroidDesktop is not running")
+        return 0 if ok else 1
+    if "--version" in args:
+        from core.settings_manager import VERSION
+        print(VERSION)
+        return 0
+    if "--check" in args:
+        return self_check()
+    from core.ipc import send_command
+    if send_command("ping"):
+        print("AndroidDesktop is already running on this display")
+        return 0
+    import signal
+    from PyQt6.QtWidgets import QApplication
+    signal.signal(signal.SIGINT, signal.SIG_DFL)
+    app = QApplication(sys.argv)
+    app.setApplicationName("AndroidDesktop")
+    app.setQuitOnLastWindowClosed(False)
+    from shell.shell import Shell
+    shell = Shell(app)
+    shell.start()
+    return app.exec()
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

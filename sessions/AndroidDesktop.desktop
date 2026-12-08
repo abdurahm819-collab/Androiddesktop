@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=AndroidDesktop
+Comment=Android-style tablet desktop (Openbox + PyQt6)
+Exec=@SESSION_EXEC@
+TryExec=@SESSION_EXEC@
+Type=Application
+DesktopNames=AndroidDesktop
+X-LightDM-DesktopName=AndroidDesktop

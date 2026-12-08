@@ -1,0 +1,10 @@
+<!-- >>> AndroidDesktop >>> -->
+<keybind key="W-h"><action name="Execute"><command>@CTL@ home</command></action></keybind>
+<keybind key="W-BackSpace"><action name="Execute"><command>@CTL@ back</command></action></keybind>
+<keybind key="W-Tab"><action name="Execute"><command>@CTL@ recents</command></action></keybind>
+<keybind key="W-a"><action name="Execute"><command>@CTL@ drawer</command></action></keybind>
+<keybind key="W-n"><action name="Execute"><command>@CTL@ shade</command></action></keybind>
+<keybind key="W-l"><action name="Execute"><command>@CTL@ lock</command></action></keybind>
+<keybind key="W-s"><action name="Execute"><command>@CTL@ settings</command></action></keybind>
+<keybind key="W-Escape"><action name="Execute"><command>@CTL@ power</command></action></keybind>
+<!-- <<< AndroidDesktop <<< -->

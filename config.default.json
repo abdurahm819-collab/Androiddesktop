@@ -1,0 +1,21 @@
+{
+  "wallpaper": "preset:aurora",
+  "theme": "dark",
+  "ui_scale": 1.0,
+  "icon_size": "medium",
+  "dock_size": "medium",
+  "grid_cols": 0,
+  "grid_rows": 0,
+  "show_page_dots": true,
+  "show_labels": true,
+  "search_scope": "all",
+  "clock_24h": true,
+  "nav_bar": true,
+  "lock_mode": "auto",
+  "back_key": "alt+Left",
+  "icon_theme": "",
+  "hidden_apps": [],
+  "heads_up": true,
+  "dock_max": 6,
+  "legacy_dock": []
+}

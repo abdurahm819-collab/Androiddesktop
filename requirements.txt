@@ -1,0 +1,17 @@
+# AndroidDesktop uses only Debian packages (no pip packages are needed).
+# Required:
+#   sudo apt install python3 python3-pyqt6 python3-pyqt6.qtsvg openbox wmctrl xdotool x11-utils
+#     wmctrl + xdotool + xprop (x11-utils) = window list, switching, closing, Back key, dock struts
+#
+# Optional (each one enables a real quick-setting; without it the tile says "Unavailable"):
+#   network-manager       Wi-Fi tile (nmcli)             bluez              Bluetooth tile (bluetoothctl)
+#   wireplumber           volume via wpctl (PipeWire)    pulseaudio-utils   volume via pactl (alternative)
+#   alsa-utils            volume via amixer (fallback)   brightnessctl      screen brightness (hardware)
+#   redshift | gammastep  Night light tile               rfkill (util-linux) Airplane mode tile
+#   xsecurelock | i3lock | xscreensaver | light-locker   a REAL screen locker for the Lock button
+#   lxpolkit              password prompts for polkit actions inside the session
+#   pavucontrol, network-manager-gnome, blueman           "Open ... settings" shortcuts in Settings
+#   (PCManFM, XFCE Terminal, KDE Connect etc. are launched like any other installed app)
+#
+# Check what is missing:   scripts/install.sh --check-deps
+# Install it (asks first): scripts/install.sh --install-deps
