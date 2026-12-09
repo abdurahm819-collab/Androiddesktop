@@ -18,7 +18,7 @@ class DrawerGrid(QWidget, TileOwner):
         self._anim = QVariantAnimation(self)
         self._anim.setEasingCurve(QEasingCurve.Type.OutCubic)
         self._anim.setDuration(380)
-        self._anim.valueChanged.connect(lambda v: self._set(float(v)))
+        self._anim.valueChanged.connect(lambda v: self._set(float(v)) if v is not None else None)
 
     def set_apps(self, apps, keep=False):
         self.apps = apps
